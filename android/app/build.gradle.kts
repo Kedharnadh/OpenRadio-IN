@@ -35,8 +35,8 @@ android {
         applicationId = "in.openradio.android"
         minSdk = 26
         targetSdk = 36
-        versionCode = 19
-        versionName = "1.14.0"
+        versionCode = 20
+        versionName = "1.15.0"
 
         // Station data is served straight from the OpenRadio-IN git repo (GitHub Pages),
         // so new stations added to the repo appear in the app automatically after refresh.

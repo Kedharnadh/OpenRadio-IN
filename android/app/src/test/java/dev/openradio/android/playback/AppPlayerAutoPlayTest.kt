@@ -1,5 +1,6 @@
 package dev.openradio.android.playback
 
+import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import dev.openradio.android.Prefs
 import dev.openradio.android.data.Station
@@ -59,10 +60,13 @@ class AppPlayerAutoPlayTest {
         tappedId: String,
         startIndex: Int = 0,
     ): MediaItem? {
+        // Auto's reset-position path sends C.INDEX_UNSET; the session normalises
+        // it to 0 before looking up the target and rotating the queue.
+        val effectiveStart = if (startIndex == C.INDEX_UNSET) 0 else startIndex
         val queue = AppPlayer.contextQueue(listOf(tappedId))
         val targetIndex = queue.indexOfFirst { it.mediaId == tappedId }
         if (targetIndex < 0) return null
-        return AppPlayer.rotateTo(queue, targetIndex, startIndex)[startIndex]
+        return AppPlayer.rotateTo(queue, targetIndex, effectiveStart)[effectiveStart]
     }
 
     @Test
@@ -86,6 +90,12 @@ class AppPlayerAutoPlayTest {
     fun `tapping the second favorite plays the second favorite`() {
         Prefs.setFavorites(setOf("c", "d"))
         assertEquals("d", stationThatPlays("d")?.mediaId)
+    }
+
+    @Test
+    fun `Auto reset path plays the tapped favorite instead of the first one`() {
+        Prefs.setFavorites(setOf("c", "d"))
+        assertEquals("d", stationThatPlays("d", startIndex = C.INDEX_UNSET)?.mediaId)
     }
 
     @Test

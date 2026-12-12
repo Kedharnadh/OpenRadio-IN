@@ -1,5 +1,6 @@
 package dev.openradio.android.playback
 
+import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -62,5 +63,18 @@ class AppPlayerQueueRotationTest {
     fun `out of range start index leaves the queue untouched`() {
         val source = queue("a", "b", "c")
         assertEquals(source, AppPlayer.rotateTo(source, targetIndex = 0, fromIndex = 9))
+    }
+
+    @Test
+    fun `unset start index rotates the tapped station into the first slot`() {
+        // Android Auto sends C.INDEX_UNSET for the reset-position form; the
+        // tapped station must still end up at index 0.
+        val result =
+            AppPlayer.rotateTo(
+                queue("a", "b", "c", "d"),
+                targetIndex = 2,
+                fromIndex = C.INDEX_UNSET,
+            )
+        assertEquals(listOf("c", "d", "a", "b"), idsOf(result))
     }
 }

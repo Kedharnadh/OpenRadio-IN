@@ -1749,6 +1749,71 @@
       });
   }
 
+  // Casting has different priorities than local playback: the default receiver
+  // reliably plays audio-only HLS and progressive audio, but chokes on AIR's
+  // video-carrying MPEG-TS feeds. Prefer the audio-only source when a station
+  // has both (AIR stations usually do: wavespb + bitgravity).
+  function castStreamsForStation(station) {
+    const streams = [...((station && station.streams) || [])].filter((s) => s && s.url);
+    const castUtils = window.OpenRadioCast;
+    if (castUtils && typeof castUtils.sortStreamsForCast === 'function') {
+      return castUtils.sortStreamsForCast(streams);
+    }
+    return sortStreamsForPlayback(streams);
+  }
+
+  // Fetches a candidate's manifest before casting so a known-dead audio-only
+  // feed (many AIR bitgravity mounts currently return 404) is never chosen over
+  // a working video feed. A network/CORS failure is treated as "unknown" so a
+  // stream the receiver can still fetch is not discarded.
+  async function probeCastStream(stream) {
+    const isHls = streamContentType(stream) === 'application/vnd.apple.mpegurl';
+    if (!isHls) return { stream, resolvedUrl: stream.url, manifest: '', dead: false };
+    const castUtils = window.OpenRadioCast || {};
+    let resolvedUrl = stream.url;
+    let manifest = '';
+    let probeUrl = stream.url;
+    try {
+      // Walk master playlists down to a media playlist, then fetch the first
+      // segment. Some AIR mounts answer the manifest with 200 but return 404 for
+      // every segment, which the receiver reports as a load failure only after a
+      // long timeout; catching it here keeps the fallback fast.
+      for (let depth = 0; depth < 3; depth += 1) {
+        const response = await fetch(probeUrl, {
+          redirect: 'follow',
+          signal: AbortSignal.timeout(8000),
+        });
+        if (depth === 0) resolvedUrl = response.url || stream.url;
+        if (response.status === 404 || response.status === 410) {
+          return { stream, resolvedUrl, manifest: '', dead: true };
+        }
+        if (!response.ok) break;
+        manifest = await response.text();
+        const child =
+          typeof castUtils.firstHlsChildUrl === 'function'
+            ? castUtils.firstHlsChildUrl(manifest, response.url || probeUrl)
+            : null;
+        if (!child) break;
+        if (manifest.includes('#EXT-X-STREAM-INF')) {
+          probeUrl = child;
+          continue;
+        }
+        const segment = await fetch(child, {
+          headers: { Range: 'bytes=0-1023' },
+          redirect: 'follow',
+          signal: AbortSignal.timeout(8000),
+        });
+        if (segment.status === 404 || segment.status === 410) {
+          return { stream, resolvedUrl, manifest, dead: true };
+        }
+        break;
+      }
+      return { stream, resolvedUrl, manifest, dead: false };
+    } catch {
+      return { stream, resolvedUrl, manifest, dead: false };
+    }
+  }
+
   async function castStation(station) {
     if (state.castInProgress) return;
     if (
@@ -1769,9 +1834,24 @@
   }
 
   async function castStationInner(station) {
-    const streams = sortStreamsForPlayback(station.streams);
+    const streams = castStreamsForStation(station);
     if (!streams.length) return;
-    const stream = streams[0];
+    // Walk the cast-ranked sources and skip the ones already known to be gone
+    // (404/410). Falls back to the highest-ranked source when every probe fails
+    // for a reason we cannot distinguish from CORS.
+    let selected = null;
+    for (const candidateStream of streams) {
+      const probe = await probeCastStream(candidateStream);
+      if (!probe.dead) {
+        selected = probe;
+        break;
+      }
+    }
+    if (!selected) selected = await probeCastStream(streams[0]);
+    const stream = selected.stream;
+    const resolvedUrl = selected.resolvedUrl;
+    const manifest = selected.manifest;
+    const fallbackStreams = streams.filter((candidate) => candidate !== stream);
 
     state.currentStation = station;
     if (state.hls) {
@@ -1815,7 +1895,7 @@
 
     const directContentType = streamContentType(stream);
     const isHls = directContentType === 'application/vnd.apple.mpegurl';
-    const candidates = [{ url: stream.url, contentType: directContentType }];
+    const candidates = [{ url: stream.url, contentType: directContentType, streamUrl: stream.url }];
     if (
       !isHls &&
       HLS_PROXY_URL &&
@@ -1824,30 +1904,75 @@
     ) {
       // Mixed-content rule blocks plain-HTTP streams from HTTPS pages; relay
       // them through the HTTPS proxy instead of playing the receiver directly.
-      candidates.unshift({ url: secureStreamUrl(stream), contentType: directContentType });
+      candidates.unshift({
+        url: secureStreamUrl(stream),
+        contentType: directContentType,
+        streamUrl: stream.url,
+      });
     }
     if (isHls) {
-      const hlsSegmentFormats = ['ts_aac', 'ts_he_aac', 'ts', 'aac', 'mp3'];
-      let resolvedUrl = stream.url;
-      try {
-        const redirectResponse = await fetch(stream.url, {
-          redirect: 'follow',
-          signal: AbortSignal.timeout(10000),
-        });
-        if (redirectResponse.ok && redirectResponse.url && redirectResponse.url !== stream.url) {
-          resolvedUrl = redirectResponse.url;
-        }
-      } catch {}
+      const castUtils = window.OpenRadioCast || {};
+      const hlsSegmentFormats = castUtils.HLS_SEGMENT_FORMATS || [
+        'ts_aac',
+        'ts_he_aac',
+        'ts',
+        'aac',
+        'mp3',
+      ];
+      // Sniff the real segment container instead of guessing from the host
+      // name. AIR mixes raw `.aac` and AAC-in-MPEG-TS mounts; the receiver
+      // needs the matching `hlsSegmentFormat` or playback never starts.
+      const detectedFormat =
+        typeof castUtils.hlsSegmentFormatFromPlaylist === 'function'
+          ? castUtils.hlsSegmentFormatFromPlaylist(manifest)
+          : null;
+      const primaryFormat =
+        detectedFormat ||
+        (typeof castUtils.hlsSegmentFormatFor === 'function'
+          ? castUtils.hlsSegmentFormatFor(resolvedUrl)
+          : hlsSegmentFormats[0]);
+      const orderedFormats = [
+        primaryFormat,
+        ...hlsSegmentFormats.filter((fmt) => fmt !== primaryFormat),
+      ];
       candidates.length = 0;
-      hlsSegmentFormats.forEach((fmt) =>
-        candidates.push({ url: resolvedUrl, contentType: directContentType, hlsSegmentFormat: fmt })
+      orderedFormats.forEach((fmt) =>
+        candidates.push({
+          url: resolvedUrl,
+          contentType: directContentType,
+          hlsSegmentFormat: fmt,
+          streamUrl: stream.url,
+        })
       );
       if (resolvedUrl !== stream.url) {
         candidates.push({
           url: stream.url,
           contentType: directContentType,
-          hlsSegmentFormat: hlsSegmentFormats[0],
+          hlsSegmentFormat: primaryFormat,
+          streamUrl: stream.url,
         });
+      }
+      // Secondary sources (e.g. the audio-only bitgravity feed of an AIR
+      // station) are a better fallback than retrying the same dead stream.
+      for (const alt of fallbackStreams) {
+        const altContentType = streamContentType(alt);
+        if (altContentType === 'application/vnd.apple.mpegurl') {
+          candidates.push({
+            url: alt.url,
+            contentType: altContentType,
+            hlsSegmentFormat:
+              typeof castUtils.hlsSegmentFormatFor === 'function'
+                ? castUtils.hlsSegmentFormatFor(alt.url)
+                : hlsSegmentFormats[0],
+            streamUrl: alt.url,
+          });
+        } else {
+          candidates.push({
+            url: alt.url,
+            contentType: altContentType,
+            streamUrl: alt.url,
+          });
+        }
       }
     }
     if (HLS_PROXY_URL && !isHls) {
@@ -1863,6 +1988,7 @@
             candidates.push({
               url: `${HLS_PROXY_URL}?url=${encodeURIComponent(probe.url)}&contentType=${encodeURIComponent(probe.contentType)}`,
               contentType: normalizeCastContentType(probe.contentType, probe.url),
+              streamUrl: stream.url,
             });
           }
         }
@@ -1892,7 +2018,7 @@
         try {
           sessionStorage.setItem('openradio-cast-station', station.id);
         } catch {}
-        startMetadataPolling(stream.url, station);
+        startMetadataPolling(candidate.streamUrl || stream.url, station);
         startCastSync();
         setStatus('status.playingCast', { name: localizedName(station) });
         updatePlayer();

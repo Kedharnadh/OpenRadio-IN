@@ -63,6 +63,32 @@ data class PlaybackUiState(
     val castAvailable: Boolean = false,
 )
 
+/** How playback should react to an audio-focus change. */
+internal data class AudioFocusAction(
+    val pause: Boolean,
+    val autoResume: Boolean,
+)
+
+/**
+ * Decides what to do when audio focus changes.
+ *
+ * Only a transient loss (phone call, navigation prompt) auto-resumes once focus
+ * returns. A permanent [AudioManager.AUDIOFOCUS_LOSS] never does: it also
+ * arrives when Android Auto or a Bluetooth headset disconnects, and reclaiming
+ * focus there started the radio on the phone speaker minutes after the car was
+ * switched off.
+ */
+internal fun audioFocusActionFor(
+    focusChange: Int,
+    playWhenReady: Boolean,
+): AudioFocusAction =
+    when (focusChange) {
+        AudioManager.AUDIOFOCUS_LOSS -> AudioFocusAction(pause = playWhenReady, autoResume = false)
+        AudioManager.AUDIOFOCUS_LOSS_TRANSIENT ->
+            AudioFocusAction(pause = playWhenReady, autoResume = playWhenReady)
+        else -> AudioFocusAction(pause = false, autoResume = false)
+    }
+
 /**
  * Returns a proxy URL for Cast playback via the HLS proxy worker.
  *
@@ -112,12 +138,6 @@ object AppPlayer {
      */
     const val HLS_MIME_TYPE = "application/x-mpegURL"
 
-    /** First reclaim delay after a permanent audio-focus loss; doubles per attempt. */
-    private const val FOCUS_RECLAIM_BASE_DELAY_MS = 3_000L
-
-    /** Max re-request attempts before giving up on auto-resuming. */
-    private const val MAX_FOCUS_RECLAIM_ATTEMPTS = 15
-
     /** How often the now-playing track title / album art is refreshed. */
     private const val METADATA_POLL_INTERVAL_MS = 15_000L
 
@@ -141,8 +161,8 @@ object AppPlayer {
     /** True when playback was paused by audio-focus loss; auto-resumes on GAIN. */
     private var autoResumeOnGain = false
 
-    /** In-flight bounded focus re-request loop after a permanent focus loss. */
-    private var focusReclaimJob: Job? = null
+    /** True while delivering a pause that the focus listener itself requested. */
+    private var focusPausePending = false
 
     /** In-flight now-playing metadata poll for the station that is playing. */
     private var metadataJob: Job? = null
@@ -194,67 +214,6 @@ object AppPlayer {
         return result
     }
 
-    /**
-     * True while another app is actively playing music/media. Used to gate focus
-     * reclaim so the radio only takes audio back once the interrupting app has
-     * truly stopped, never over it.
-     */
-    private fun isOtherAudioActive(): Boolean {
-        val am = audioManager ?: return false
-        @Suppress("DEPRECATION") // Deprecated in API 35 but still the reliable cross-version signal.
-        return am.isMusicActive
-    }
-
-    /**
-     * A permanent focus loss removes this app from the focus stack, so Android
-     * never delivers a GAIN when the other app finishes. Re-request focus on a
-     * growing backoff and resume once granted.
-     */
-    private fun scheduleAudioFocusReclaim() {
-        focusReclaimJob?.cancel()
-        focusReclaimJob =
-            mainScope.launch {
-                var attempt = 0
-                while (isActive && autoResumeOnGain) {
-                    delay(FOCUS_RECLAIM_BASE_DELAY_MS * (1L shl attempt.coerceAtMost(3)))
-                    if (!autoResumeOnGain) return@launch
-                    // Never take focus away while the other app is still playing.
-                    if (isOtherAudioActive()) {
-                        attempt++
-                        if (attempt >= MAX_FOCUS_RECLAIM_ATTEMPTS) return@launch
-                        continue
-                    }
-                    when (requestAudioFocusIfNeeded()) {
-                        AudioManager.AUDIOFOCUS_REQUEST_GRANTED -> {
-                            if (autoResumeOnGain) {
-                                autoResumeOnGain = false
-                                _player?.let { p ->
-                                    if (ducked) {
-                                        p.volume = duckVolumeBeforePause
-                                        ducked = false
-                                    }
-                                    p.play()
-                                }
-                            }
-                            return@launch
-                        }
-                        // Delayed: Android queues the request and our listener
-                        // gets AUDIOFOCUS_GAIN once the active app releases,
-                        // which resumes playback there. Keep looping so we
-                        // eventually resume even without that event.
-                        AudioManager.AUDIOFOCUS_REQUEST_DELAYED -> {
-                            attempt++
-                            if (attempt >= MAX_FOCUS_RECLAIM_ATTEMPTS) return@launch
-                        }
-                        else -> {
-                            attempt++
-                            if (attempt >= MAX_FOCUS_RECLAIM_ATTEMPTS) return@launch
-                        }
-                    }
-                }
-            }
-    }
-
     private fun abandonAudioFocus() {
         val am = audioManager ?: return
         val request = audioFocusRequest ?: return
@@ -270,19 +229,22 @@ object AppPlayer {
         AudioManager.OnAudioFocusChangeListener { focusChange ->
             val player = _player ?: return@OnAudioFocusChangeListener
             when (focusChange) {
-                AudioManager.AUDIOFOCUS_LOSS -> {
-                    audioFocusGranted = false
-                    // Remember that we were playing so we can auto-resume when
-                    // the other app / call finishes and focus returns.
-                    autoResumeOnGain = player.isPlaying
-                    player.pause()
-                    if (autoResumeOnGain) {
-                        scheduleAudioFocusReclaim()
+                AudioManager.AUDIOFOCUS_LOSS,
+                AudioManager.AUDIOFOCUS_LOSS_TRANSIENT,
+                -> {
+                    // Permanent loss means another app now owns audio (or the car
+                    // / headset disconnected). Never take focus back on our own:
+                    // the old reclaim loop resumed the radio minutes after the
+                    // car was switched off, playing it out of the phone speaker.
+                    if (focusChange == AudioManager.AUDIOFOCUS_LOSS) {
+                        audioFocusGranted = false
                     }
-                }
-                AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> {
-                    autoResumeOnGain = player.isPlaying
-                    player.pause()
+                    val action = audioFocusActionFor(focusChange, player.playWhenReady)
+                    autoResumeOnGain = action.autoResume
+                    if (action.pause) {
+                        focusPausePending = true
+                        player.pause()
+                    }
                 }
                 AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> {
                     ducked = true
@@ -290,7 +252,6 @@ object AppPlayer {
                     player.volume = (player.volume * player.volume * 0.25f).coerceAtLeast(0.02f)
                 }
                 AudioManager.AUDIOFOCUS_GAIN -> {
-                    focusReclaimJob?.cancel()
                     audioFocusGranted = true
                     if (ducked) {
                         player.volume = duckVolumeBeforePause
@@ -327,7 +288,12 @@ object AppPlayer {
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
             )
 
-        val localPlayer = ExoPlayer.Builder(ctx).build()
+        // Pause when the car / headset disconnects. Media3 registers the
+        // becoming-noisy receiver at runtime (the manifest-declared one is
+        // unreliable for implicit broadcasts on API 26+), so playback stops and
+        // any pending focus auto-resume is cancelled instead of continuing on
+        // the phone speaker after Android Auto goes away.
+        val localPlayer = ExoPlayer.Builder(ctx).setHandleAudioBecomingNoisy(true).build()
         // Keep a media usage for the audio sink but disable media3's built-in focus
         // handling: this app owns audio focus explicitly (see audioFocusListener) so
         // another app starting to play pauses or ducks this station without a fight
@@ -427,14 +393,13 @@ object AppPlayer {
 
     fun pause() {
         autoResumeOnGain = false
-        focusReclaimJob?.cancel()
+        focusPausePending = false
         _player?.pause()
         abandonAudioFocus()
         App.log("Paused station ${_state.value.currentStationId}")
     }
 
     fun resume() {
-        focusReclaimJob?.cancel()
         requestAudioFocusIfNeeded()
         _player?.play()
         App.log("Resumed station ${_state.value.currentStationId}")
@@ -442,7 +407,7 @@ object AppPlayer {
 
     fun stop() {
         autoResumeOnGain = false
-        focusReclaimJob?.cancel()
+        focusPausePending = false
         _player?.let { p ->
             p.stop()
             p.clearMediaItems()
@@ -660,13 +625,18 @@ object AppPlayer {
             return
         }
         val p = _player ?: return
+        // A stream can fail while the user has already paused (live HLS expires,
+        // network drops after the car disconnects). Preparing the fallback is
+        // useful, but starting playback again is not — that made a paused radio
+        // start by itself minutes later.
+        val shouldPlay = p.playWhenReady
         val trying =
             ctx?.getString(R.string.status_trying_backup)
                 ?: "Main stream failed — trying backup…"
         _state.update { it.copy(loading = true, error = null, retryStatus = trying) }
         p.setMediaItem(stationToMediaItem(station, fallback.url, fallback.isHls))
         p.prepare()
-        p.play()
+        if (shouldPlay) p.play()
     }
 
     private val playerListener =
@@ -678,7 +648,21 @@ object AppPlayer {
                 // Fires for every play()/pause(), whoever asked for it, which is
                 // what makes Android Auto and lock-screen starts behave like an
                 // in-app start.
-                if (playWhenReady) onPlaybackStarting() else stopMetadataPolling()
+                if (playWhenReady) {
+                    focusPausePending = false
+                    onPlaybackStarting()
+                } else {
+                    if (focusPausePending) {
+                        // The focus listener paused us; keep autoResumeOnGain so
+                        // playback can continue when focus comes back.
+                        focusPausePending = false
+                    } else {
+                        // An explicit pause (UI, notification, Android Auto, a
+                        // disconnected headset) cancels any pending focus resume.
+                        autoResumeOnGain = false
+                    }
+                    stopMetadataPolling()
+                }
             }
 
             override fun onIsPlayingChanged(isPlaying: Boolean) {
@@ -914,20 +898,33 @@ object AppPlayer {
             ): ListenableFuture<MediaSession.MediaItemsWithStartPosition> {
                 return whenStationsLoaded {
                     val requestedIds = mediaItems.mapNotNull { it.mediaId }
-                    val targetId = mediaItems.getOrNull(startIndex)?.mediaId ?: requestedIds.firstOrNull()
+                    // Android Auto's reset-position path (setMediaItem /
+                    // setMediaItems without an explicit index) sends
+                    // C.INDEX_UNSET (-1). Using that directly picked the first
+                    // requested item and then returned -1, which Media3 turns
+                    // into "reset to index 0" — so a tapped favorite always
+                    // played the first favorite. Treat it as "start at 0".
+                    val effectiveStart =
+                        if (startIndex == C.INDEX_UNSET || startIndex !in mediaItems.indices) {
+                            0
+                        } else {
+                            startIndex
+                        }
+                    val targetId =
+                        mediaItems.getOrNull(effectiveStart)?.mediaId ?: requestedIds.firstOrNull()
                     val queue = contextQueue(requestedIds)
                     val targetIndex = queue.indexOfFirst { it.mediaId == targetId }
                     if (queue.isEmpty() || targetId == null || targetIndex < 0) {
                         val items = mediaItems.map { it.buildUpon().setLiveConfiguration(liveConfig()).build() }
-                        val start = startIndex.coerceIn(0, (items.size - 1).coerceAtLeast(0))
+                        val start = effectiveStart.coerceIn(0, (items.size - 1).coerceAtLeast(0))
                         MediaSession.MediaItemsWithStartPosition(items, start, startPositionMs)
                     } else {
                         // Rotate the context queue so the tapped station sits at the
                         // index the controller asked to start from. Without this the
                         // queue is installed verbatim and playback begins on its first
                         // entry, which is how Auto kept playing the wrong station.
-                        val ordered = rotateTo(queue, targetIndex, startIndex)
-                        MediaSession.MediaItemsWithStartPosition(ordered, startIndex, startPositionMs)
+                        val ordered = rotateTo(queue, targetIndex, effectiveStart)
+                        MediaSession.MediaItemsWithStartPosition(ordered, effectiveStart, startPositionMs)
                     }
                 }
             }
@@ -1015,14 +1012,19 @@ object AppPlayer {
         targetIndex: Int,
         fromIndex: Int,
     ): List<MediaItem> {
-        if (queue.isEmpty() || fromIndex < 0 || fromIndex >= queue.size) return queue
+        if (queue.isEmpty()) return queue
+        // C.INDEX_UNSET means "no explicit start index"; treat it as the first
+        // slot instead of leaking -1 back to Media3 (which would reset to 0
+        // without moving the tapped station there).
+        val from = if (fromIndex == C.INDEX_UNSET || fromIndex < 0) 0 else fromIndex
+        if (from >= queue.size) return queue
         val target = targetIndex.coerceIn(0, queue.size - 1)
-        if (target == fromIndex) return queue
+        if (target == from) return queue
         val size = queue.size
         // Walk backwards from the target for the slots that precede it, wrapping
         // around the end of the queue when the queue is shorter than the start index.
-        val head = (1..fromIndex).map { queue[Math.floorMod(target - it, size)] }
-        val tail = (0 until size - 1 - fromIndex).map { queue[(target + 1 + it) % size] }
+        val head = (1..from).map { queue[Math.floorMod(target - it, size)] }
+        val tail = (0 until size - 1 - from).map { queue[(target + 1 + it) % size] }
         return head + queue[target] + tail
     }
 }

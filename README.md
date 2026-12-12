@@ -290,9 +290,9 @@ The now-playing overlay shows station art, title, language, codec, and live trac
 
 AIR stations with an `epg_id` show the current ("Now Playing") and next ("Up Next") scheduled program in the now-playing view. The app fetches the official Akashvani cuesheets from `cuesheets.prasarbharati.org` directly in the browser (the site sends `Access-Control-Allow-Origin: *`), falling back to the HLS proxy worker's `?epg=<id>` endpoint when the direct fetch is unreachable. The schedule is cached per station per day and refreshes every minute.
 
-### HLS Proxy (for Chromecast)
+### HLS Proxy and Chromecast
 
-AIR stations use HLS streams from `radio.wavespb.com`, which blocks Google Cast devices. The proxy worker at `website/hls-proxy-worker.js` routes these streams through Cloudflare Workers so they play correctly on Cast devices. The worker also powers the app's now-playing metadata and EPG fallback.
+AIR stations publish HLS from two families of hosts: `radio.wavespb.com` (MPEG-TS carrying an H.264 video track next to the AAC audio) and `air.pc.cdn.bitgravity.com` (`pbaudioNNN`, audio-only AAC in MPEG-TS). The default Cast receiver does not reliably sniff the audio codec of an audio-only manifest, so both the PWA and the Android app now send an explicit `hlsSegmentFormat` (`ts_aac` for AAC-in-TS, `aac` for the raw-ADTS `airhlspush` mounts), and casting prefers the audio-only bitgravity feed when it is reachable. The proxy worker at `website/hls-proxy-worker.js` powers local HLS playback, now-playing metadata, EPG fallback, and mixed-content relays.
 
 Worker endpoints:
 
