@@ -9892,5 +9892,482 @@
     ],
     "verified": false,
     "last_checked": null
+  },
+  {
+    "id": "radio_ala_90_8_fm",
+    "name": "Radio Ala 90.8 FM",
+    "name_te": "రేడియో అల 90.8 ఎఫ్ఎం",
+    "name_hi": "रेडियो अला 90.8 एफएम",
+    "language": "Telugu",
+    "country": "India",
+    "state": "Andhra Pradesh",
+    "city": "Kakinada",
+    "categories": [
+      "Community",
+      "FM",
+      "ALL"
+    ],
+    "epg_id": null,
+    "genre": [
+      "Community",
+      "Talk"
+    ],
+    "homepage": "",
+    "logo": "https://admin.teluguradios.com/uploads/radios/radio_15831_radio-ala.webp",
+    "streams": [
+      {
+        "url": "https://mahi.radioca.st/stream",
+        "codec": "MP3",
+        "priority": 1
+      }
+    ],
+    "verified": false,
+    "last_checked": null
+  },
+  {
+    "id": "radio_manjeera_90_8_fm",
+    "name": "Radio Manjeera 90.8 FM",
+    "name_te": "రేడియో మంజీరా 90.8 ఎఫ్ఎం",
+    "name_hi": "रेडियो मंजीरा 90.8 एफएम",
+    "language": "Telugu",
+    "country": "India",
+    "state": "Telangana",
+    "city": "Sangareddy",
+    "categories": [
+      "Community",
+      "FM",
+      "ALL"
+    ],
+    "epg_id": null,
+    "genre": [
+      "Community"
+    ],
+    "homepage": "",
+    "logo": "https://admin.teluguradios.com/uploads/radios/radio_79492_1785567368.webp",
+    "streams": [
+      {
+        "url": "https://icecast.bkwsu.eu:8443/radio-manjeera-sangareddy16k.mp3",
+        "codec": "MP3",
+        "priority": 1
+      }
+    ],
+    "verified": false,
+    "last_checked": null
+  },
+  {
+    "id": "mits_radio_90_8_fm",
+    "name": "MITS Radio 90.8 FM",
+    "name_te": "ఎంఐటీఎస్ రేడియో 90.8 ఎఫ్ఎం",
+    "name_hi": "एमआईटीएस रेडियो 90.8 एफएम",
+    "language": "Telugu",
+    "country": "India",
+    "state": "Andhra Pradesh",
+    "city": "Madanapalle",
+    "categories": [
+      "Community",
+      "FM",
+      "ALL"
+    ],
+    "epg_id": null,
+    "genre": [
+      "Community",
+      "Education"
+    ],
+    "homepage": "https://mits.ac.in/",
+    "logo": "https://cdn.radoxo.com/images/india/mits-radio-908-cr.webp",
+    "streams": [
+      {
+        "url": "https://streamasiacdn.atc-labs.com/mitsradio.aac",
+        "codec": "AAC",
+        "priority": 1
+      }
+    ],
+    "verified": false,
+    "last_checked": null
+  },
+  {
+    "id": "swara_radio",
+    "name": "Swara Radio",
+    "name_te": "స్వర రేడియో",
+    "name_hi": "स्वरा रेडियो",
+    "language": "Telugu",
+    "country": "India",
+    "state": "",
+    "city": "",
+    "categories": [
+      "FM",
+      "ALL"
+    ],
+    "epg_id": null,
+    "genre": [
+      "Indian Music",
+      "Melody"
+    ],
+    "homepage": "",
+    "logo": "https://admin.teluguradios.com/uploads/radios/radio_49173_swara-radio.webp",
+    "streams": [
+      {
+        "url": "https://s3.radio.co/s162c52c51/listen",
+        "codec": "MP3",
+        "priority": 1
+      }
+    ],
+    "verified": false,
+    "last_checked": null
+  },
+  {
+    "id": "telugu_time_machine",
+    "name": "Telugu Time Machine",
+    "name_te": "తెలుగు టైమ్ మెషిన్",
+    "name_hi": "तेलुगु टाइम मशीन",
+    "language": "Telugu",
+    "country": "India",
+    "state": "",
+    "city": "",
+    "categories": [
+      "FM",
+      "ALL"
+    ],
+    "epg_id": null,
+    "genre": [
+      "Classic",
+      "Oldies"
+    ],
+    "homepage": "",
+    "logo": "https://admin.teluguradios.com/uploads/radios/radio_62891_Telugu-Time-Machine-Radio.webp",
+    "streams": [
+      {
+        "url": "http://cast6.my-control-panel.com:8258/live",
+        "codec": "AAC",
+        "priority": 1
+      }
+    ],
+    "verified": false,
+    "last_checked": null
+  },
+  {
+    "id": "telugu_folk",
+    "name": "Telugu Folk",
+    "name_te": "తెలుగు ఫోక్",
+    "name_hi": "तेलुगु फोक",
+    "language": "Telugu",
+    "country": "India",
+    "state": "",
+    "city": "",
+    "categories": [
+      "FM",
+      "ALL"
+    ],
+    "epg_id": null,
+    "genre": [
+      "Folk"
+    ],
+    "homepage": "",
+    "logo": "https://admin.teluguradios.com/uploads/radios/radio_94345_folk.webp",
+    "streams": [
+      {
+        "url": "http://cast6.my-control-panel.com:8795/live",
+        "codec": "AAC",
+        "priority": 1
+      }
+    ],
+    "verified": false,
+    "last_checked": null
+  },
+  {
+    "id": "prema_fm",
+    "name": "Prema FM",
+    "name_te": "ప్రేమ ఎఫ్ఎం",
+    "name_hi": "प्रेमा एफएम",
+    "language": "Telugu",
+    "country": "India",
+    "state": "",
+    "city": "",
+    "categories": [
+      "FM",
+      "ALL"
+    ],
+    "epg_id": null,
+    "genre": [
+      "Melody",
+      "Romance"
+    ],
+    "homepage": "",
+    "logo": "https://admin.teluguradios.com/uploads/radios/radio_1945_logo.webp",
+    "streams": [
+      {
+        "url": "http://cast6.my-control-panel.com:7321/live",
+        "codec": "AAC",
+        "priority": 1
+      }
+    ],
+    "verified": false,
+    "last_checked": null
+  },
+  {
+    "id": "telugu_indie_radio",
+    "name": "Telugu Indie Radio",
+    "name_te": "తెలుగు ఇండీ రేడియో",
+    "name_hi": "तेलुगु इंडी रेडियो",
+    "language": "Telugu",
+    "country": "India",
+    "state": "",
+    "city": "",
+    "categories": [
+      "FM",
+      "ALL"
+    ],
+    "epg_id": null,
+    "genre": [
+      "Indie"
+    ],
+    "homepage": "",
+    "logo": "https://admin.teluguradios.com/uploads/radios/radio_56460_telugu-indie-radio.webp",
+    "streams": [
+      {
+        "url": "http://cast6.my-control-panel.com:7826/live",
+        "codec": "AAC",
+        "priority": 1
+      }
+    ],
+    "verified": false,
+    "last_checked": null
+  },
+  {
+    "id": "telangana_fm",
+    "name": "Telangana FM",
+    "name_te": "తెలంగాణ ఎఫ్ఎం",
+    "name_hi": "तेलंगाना एफएम",
+    "language": "Telugu",
+    "country": "India",
+    "state": "Telangana",
+    "city": "Hyderabad",
+    "categories": [
+      "FM",
+      "ALL"
+    ],
+    "epg_id": null,
+    "genre": [
+      "Indian Music"
+    ],
+    "homepage": "",
+    "logo": "https://admin.teluguradios.com/uploads/radios/radio_39600_telangana-fm.webp",
+    "streams": [
+      {
+        "url": "https://skystream.skonlinedeals.in:8030/radio.mp3",
+        "codec": "MP3",
+        "priority": 1
+      }
+    ],
+    "verified": false,
+    "last_checked": null
+  },
+  {
+    "id": "radio_sangam",
+    "name": "Radio Sangam",
+    "name_te": "రేడియో సంగమం",
+    "name_hi": "रेडियो संगम",
+    "language": "Telugu",
+    "country": "India",
+    "state": "",
+    "city": "",
+    "categories": [
+      "FM",
+      "ALL"
+    ],
+    "epg_id": null,
+    "genre": [
+      "Indian Music"
+    ],
+    "homepage": "",
+    "logo": "https://admin.teluguradios.com/uploads/radios/radio_13560_logo2.webp",
+    "streams": [
+      {
+        "url": "https://stream.voxx.pro/listen/radio_sangam/radio.mp3",
+        "codec": "MP3",
+        "priority": 1
+      }
+    ],
+    "verified": false,
+    "last_checked": null
+  },
+  {
+    "id": "radio_sphoorty",
+    "name": "Radio Sphoorty",
+    "name_te": "రేడియో స్ఫూర్తి",
+    "name_hi": "रेडियो स्फूर्ति",
+    "language": "Telugu",
+    "country": "India",
+    "state": "",
+    "city": "",
+    "categories": [
+      "FM",
+      "ALL"
+    ],
+    "epg_id": null,
+    "genre": [
+      "Indian Music"
+    ],
+    "homepage": "",
+    "logo": "https://admin.teluguradios.com/uploads/radios/radio_68079_1785004094.webp",
+    "streams": [
+      {
+        "url": "https://sp14.instainternet.com/8232/stream",
+        "codec": "MP3",
+        "priority": 1
+      }
+    ],
+    "verified": false,
+    "last_checked": null
+  },
+  {
+    "id": "hello_telugu_radio",
+    "name": "Hello Telugu Radio",
+    "name_te": "హలో తెలుగు రేడియో",
+    "name_hi": "हैलो तेलुगु रेडियो",
+    "language": "Telugu",
+    "country": "India",
+    "state": "Delhi",
+    "city": "Delhi",
+    "categories": [
+      "FM",
+      "ALL"
+    ],
+    "epg_id": null,
+    "genre": [
+      "Talk",
+      "News"
+    ],
+    "homepage": "https://www.radioking.com/radio/hello-telugu",
+    "logo": "https://admin.teluguradios.com/uploads/radios/radio_20633_hello-telugu.webp",
+    "streams": [
+      {
+        "url": "https://listen.radioking.com/radio/503281/stream/560701",
+        "codec": "MP3",
+        "priority": 1
+      }
+    ],
+    "verified": false,
+    "last_checked": null
+  },
+  {
+    "id": "nee_swaram",
+    "name": "Nee Swaram",
+    "name_te": "నీ స్వరం",
+    "name_hi": "नी स्वरम",
+    "language": "Telugu",
+    "country": "India",
+    "state": "Telangana",
+    "city": "Hyderabad",
+    "categories": [
+      "FM",
+      "ALL"
+    ],
+    "epg_id": null,
+    "genre": [
+      "Christian",
+      "Devotional"
+    ],
+    "homepage": "",
+    "logo": "https://cdn.radoxo.com/images/india/nee-swaram.webp",
+    "streams": [
+      {
+        "url": "http://85.25.185.202:8035/stream",
+        "codec": "AAC",
+        "priority": 1
+      }
+    ],
+    "verified": false,
+    "last_checked": null
+  },
+  {
+    "id": "shalombeats_radio_telugu",
+    "name": "ShalomBeats Radio - Telugu",
+    "name_te": "షాలోమ్‌బీట్స్ రేడియో - తెలుగు",
+    "name_hi": "शालोमबीट्स रेडियो - तेलुगु",
+    "language": "Telugu",
+    "country": "India",
+    "state": "Karnataka",
+    "city": "Bangalore",
+    "categories": [
+      "FM",
+      "ALL"
+    ],
+    "epg_id": null,
+    "genre": [
+      "Christian",
+      "Gospel"
+    ],
+    "homepage": "",
+    "logo": "https://cdn.radoxo.com/images/india/shalombeats-radio-telugu.webp",
+    "streams": [
+      {
+        "url": "http://rd.shalombeatsradio.com:9190/stream/;",
+        "codec": "MP3",
+        "priority": 1
+      }
+    ],
+    "verified": false,
+    "last_checked": null
+  },
+  {
+    "id": "jesus_coming_fm_telugu",
+    "name": "Jesus Coming FM - Telugu",
+    "name_te": "జీసస్ కమింగ్ ఎఫ్ఎం - తెలుగు",
+    "name_hi": "जीसस कमिंग एफएम - तेलुगु",
+    "language": "Telugu",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "city": "Erode",
+    "categories": [
+      "FM",
+      "ALL"
+    ],
+    "epg_id": null,
+    "genre": [
+      "Christian",
+      "Gospel"
+    ],
+    "homepage": "",
+    "logo": "https://cdn.radoxo.com/images/india/jesus-coming-fm-telugu.webp",
+    "streams": [
+      {
+        "url": "http://live.jesuscomingfm.com:8842/stream/",
+        "codec": "MP3",
+        "priority": 1
+      }
+    ],
+    "verified": false,
+    "last_checked": null
+  },
+  {
+    "id": "telugu_christian_radio_firstborn",
+    "name": "Telugu Christian Radio - Firstborn Ministries",
+    "name_te": "తెలుగు క్రిస్టియన్ రేడియో - ఫస్ట్‌బార్న్ మినిస్ట్రీస్",
+    "name_hi": "तेलुगु क्रिश्चियन रेडियो - फर्स्टबोर्न मिनिस्ट्रीज़",
+    "language": "Telugu",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "city": "Chennai",
+    "categories": [
+      "FM",
+      "ALL"
+    ],
+    "epg_id": null,
+    "genre": [
+      "Christian",
+      "Gospel"
+    ],
+    "homepage": "",
+    "logo": "https://cdn.radoxo.com/images/india/telugu-christian-radio-firstborn-ministries.webp",
+    "streams": [
+      {
+        "url": "https://centova71.instainternet.com/proxy/teluguchristainradio?mp=/stream",
+        "codec": "MP3",
+        "priority": 1
+      }
+    ],
+    "verified": false,
+    "last_checked": null
   }
 ]

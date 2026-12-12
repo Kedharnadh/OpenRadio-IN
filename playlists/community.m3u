@@ -43,6 +43,8 @@ https://stream.zeno.fm/wg4b845c2wzuv
 https://stream.zeno.fm/k0qrmtts91zuv
 #EXTINF:-1 tvg-id="mazhai_fm" tvg-name="Mazhai FM" tvg-logo="" group-title="Community, Zeno FM, ALL",Mazhai FM
 https://stream.zeno.fm/yu4c9ms3h2zuv
+#EXTINF:-1 tvg-id="mits_radio_90_8_fm" tvg-name="MITS Radio 90.8 FM" tvg-logo="https://cdn.radoxo.com/images/india/mits-radio-908-cr.webp" group-title="Community, FM, ALL",MITS Radio 90.8 FM
+https://streamasiacdn.atc-labs.com/mitsradio.aac
 #EXTINF:-1 tvg-id="mukil_fm" tvg-name="Mukil FM" tvg-logo="" group-title="Community, Zeno FM, ALL",Mukil FM
 https://stream.zeno.fm/9s8119m1rzzuv
 #EXTINF:-1 tvg-id="muthamil_radio" tvg-name="Muthamil Radio" tvg-logo="" group-title="Community, Zeno FM, ALL",Muthamil Radio
@@ -55,8 +57,12 @@ http://198.245.61.103:8029/stream
 https://nanbanfm-unicast2u.radioca.st/stream
 #EXTINF:-1 tvg-id="njsunrise_radio" tvg-name="NJ Sunrise Radio" tvg-logo="" group-title="Community, ALL",NJ Sunrise Radio
 https://njsunrise.out.airtime.pro/njsunrise_a
+#EXTINF:-1 tvg-id="radio_ala_90_8_fm" tvg-name="Radio Ala 90.8 FM" tvg-logo="https://admin.teluguradios.com/uploads/radios/radio_15831_radio-ala.webp" group-title="Community, FM, ALL",Radio Ala 90.8 FM
+https://mahi.radioca.st/stream
 #EXTINF:-1 tvg-id="radio_amr_kannada" tvg-name="Radio AMR Kannada" tvg-logo="https://onlineradiohub.com/wp-content/uploads/2022/01/amr.jpg" group-title="Community, ALL",Radio AMR Kannada
 https://stream.zenolive.com/7g8axtgtsg0uv
+#EXTINF:-1 tvg-id="radio_manjeera_90_8_fm" tvg-name="Radio Manjeera 90.8 FM" tvg-logo="https://admin.teluguradios.com/uploads/radios/radio_79492_1785567368.webp" group-title="Community, FM, ALL",Radio Manjeera 90.8 FM
+https://icecast.bkwsu.eu:8443/radio-manjeera-sangareddy16k.mp3
 #EXTINF:-1 tvg-id="radio_sai_telugu" tvg-name="Radio Sai Telugu" tvg-logo="https://archive.sssmediacentre.org/www/SI_Mail/images/3.png" group-title="Community, ALL",Radio Sai Telugu
 http://stream.radiosai.net:8020/
 #EXTINF:-1 tvg-id="suno_kannada" tvg-name="Radio Suno Kannada" tvg-logo="" group-title="Community, ALL",Radio Suno Kannada

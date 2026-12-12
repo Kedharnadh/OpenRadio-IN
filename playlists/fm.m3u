@@ -89,6 +89,8 @@ https://server.geetradio.com/hls/telugu/live.m3u8
 http://cast6.my-control-panel.com:7426/live
 #EXTINF:-1 tvg-id="godavari_radio" tvg-name="Godavari Radio" tvg-logo="" group-title="FM, Zeno FM, ALL",Godavari Radio
 https://stream.zeno.fm/xlgwsdncsdptv
+#EXTINF:-1 tvg-id="hello_telugu_radio" tvg-name="Hello Telugu Radio" tvg-logo="https://admin.teluguradios.com/uploads/radios/radio_20633_hello-telugu.webp" group-title="FM, ALL",Hello Telugu Radio
+https://listen.radioking.com/radio/503281/stream/560701
 #EXTINF:-1 tvg-id="ilayaraja_hits" tvg-name="Ilayaraja Hits" tvg-logo="https://admin.teluguradios.com/uploads/radios/radio_61983_ilayaraja.webp" group-title="FM, Zeno FM, ALL",Ilayaraja Hits
 https://stream.zeno.fm/5bc5hwbsqg8uv
 #EXTINF:-1 tvg-id="ilove_fm" tvg-name="iLove FM" tvg-logo="" group-title="FM, Zeno FM, ALL",iLove FM
@@ -97,6 +99,8 @@ https://stream.zeno.fm/43cs967p6rhvv
 https://stream.zeno.fm/bv9ccpufh5zuv
 #EXTINF:-1 tvg-id="isha_fm" tvg-name="Isha FM" tvg-logo="" group-title="FM, Zeno FM, ALL",Isha FM
 https://stream.zeno.fm/rs7nybzazaetv
+#EXTINF:-1 tvg-id="jesus_coming_fm_telugu" tvg-name="Jesus Coming FM - Telugu" tvg-logo="https://cdn.radoxo.com/images/india/jesus-coming-fm-telugu.webp" group-title="FM, ALL",Jesus Coming FM - Telugu
+http://live.jesuscomingfm.com:8842/stream/
 #EXTINF:-1 tvg-id="kushi_fm" tvg-name="Kushi FM" tvg-logo="https://admin.teluguradios.com/uploads/radios/radio_33925_1781374770.webp" group-title="FM, ALL",Kushi FM
 https://fm.thamizhinifm.com/listen/kushifm/radio.mp3
 #EXTINF:-1 tvg-id="london_telugu_radio" tvg-name="London Telugu Radio" tvg-logo="https://radiosindia.com/images/londonteluguradio.jpg" group-title="FM, ALL",London Telugu Radio
@@ -105,32 +109,60 @@ https://c8.radioboss.fm/stream/33
 https://a1.asurahosting.com/listen/melody_radio/radio.mp3
 #EXTINF:-1 tvg-id="minnal_fm" tvg-name="Minnal FM" tvg-logo="" group-title="FM, ALL",Minnal FM
 https://playerservices.streamtheworld.com/api/livestream-redirect/MINNAL_FMAAC.aac
+#EXTINF:-1 tvg-id="mits_radio_90_8_fm" tvg-name="MITS Radio 90.8 FM" tvg-logo="https://cdn.radoxo.com/images/india/mits-radio-908-cr.webp" group-title="Community, FM, ALL",MITS Radio 90.8 FM
+https://streamasiacdn.atc-labs.com/mitsradio.aac
+#EXTINF:-1 tvg-id="nee_swaram" tvg-name="Nee Swaram" tvg-logo="https://cdn.radoxo.com/images/india/nee-swaram.webp" group-title="FM, ALL",Nee Swaram
+http://85.25.185.202:8035/stream
 #EXTINF:-1 tvg-id="nireekshana" tvg-name="Nireekshana" tvg-logo="" group-title="FM, Zeno FM, ALL",Nireekshana
 https://stream.zeno.fm/u78s4dn7u7zuv
+#EXTINF:-1 tvg-id="prema_fm" tvg-name="Prema FM" tvg-logo="https://admin.teluguradios.com/uploads/radios/radio_1945_logo.webp" group-title="FM, ALL",Prema FM
+http://cast6.my-control-panel.com:7321/live
+#EXTINF:-1 tvg-id="radio_ala_90_8_fm" tvg-name="Radio Ala 90.8 FM" tvg-logo="https://admin.teluguradios.com/uploads/radios/radio_15831_radio-ala.webp" group-title="Community, FM, ALL",Radio Ala 90.8 FM
+https://mahi.radioca.st/stream
 #EXTINF:-1 tvg-id="radio_city_91_1_bangalore" tvg-name="Radio City 91.1 FM Bangalore" tvg-logo="https://onlineradiofm.in/assets/image/radio/180/radiocity9911.webp" group-title="FM, ALL",Radio City 91.1 FM Bangalore
 https://radios.crabdance.com:8002/5
 #EXTINF:-1 tvg-id="radio_hungama_telugu" tvg-name="Radio Hungama Telugu" tvg-logo="" group-title="FM, ALL",Radio Hungama Telugu
 https://radioindia.net/radio/humgama-telugu/icecast.audio
+#EXTINF:-1 tvg-id="radio_manjeera_90_8_fm" tvg-name="Radio Manjeera 90.8 FM" tvg-logo="https://admin.teluguradios.com/uploads/radios/radio_79492_1785567368.webp" group-title="Community, FM, ALL",Radio Manjeera 90.8 FM
+https://icecast.bkwsu.eu:8443/radio-manjeera-sangareddy16k.mp3
 #EXTINF:-1 tvg-id="radio_mirchi_98_3_bangalore" tvg-name="Radio Mirchi 98.3 FM Bangalore" tvg-logo="https://onlineradiofm.in/assets/image/radio/180/bengaluru.png" group-title="FM, Zeno FM, ALL",Radio Mirchi 98.3 FM Bangalore
 https://stream.zeno.fm/wgaznsmt92quv
 #EXTINF:-1 tvg-id="radio_ranjan_90_4_fm" tvg-name="Radio Ranjan 90.4 FM" tvg-logo="" group-title="FM, Zeno FM, ALL",Radio Ranjan 90.4 FM
 https://stream.zeno.fm/rfqqoi2w5u0tv
+#EXTINF:-1 tvg-id="radio_sangam" tvg-name="Radio Sangam" tvg-logo="https://admin.teluguradios.com/uploads/radios/radio_13560_logo2.webp" group-title="FM, ALL",Radio Sangam
+https://stream.voxx.pro/listen/radio_sangam/radio.mp3
+#EXTINF:-1 tvg-id="radio_sphoorty" tvg-name="Radio Sphoorty" tvg-logo="https://admin.teluguradios.com/uploads/radios/radio_68079_1785004094.webp" group-title="FM, ALL",Radio Sphoorty
+https://sp14.instainternet.com/8232/stream
 #EXTINF:-1 tvg-id="radio_surabhi" tvg-name="Radio Surabhi" tvg-logo="https://www.radiosurabhi.com/assets/images/logo_full_new.png" group-title="FM, ALL",Radio Surabhi
 https://radiosurabhi.streamguys1.com/live1-web
 #EXTINF:-1 tvg-id="radio_vishnu_90_4" tvg-name="Radio Vishnu 90.4" tvg-logo="" group-title="FM, ALL",Radio Vishnu 90.4
 https://streamasiahlscdn.atc-labs.com/radiovishnu.m3u8
 #EXTINF:-1 tvg-id="red_fm_93_5_bangalore" tvg-name="Red FM 93.5 Bangalore" tvg-logo="https://onlineradiofm.in/assets/image/radio/180/red-fm15.webp" group-title="FM, Zeno FM, ALL",Red FM 93.5 Bangalore
 https://stream.zeno.fm/9phrkb1e3v8uv
+#EXTINF:-1 tvg-id="shalombeats_radio_telugu" tvg-name="ShalomBeats Radio - Telugu" tvg-logo="https://cdn.radoxo.com/images/india/shalombeats-radio-telugu.webp" group-title="FM, ALL",ShalomBeats Radio - Telugu
+http://rd.shalombeatsradio.com:9190/stream/;
 #EXTINF:-1 tvg-id="spb_hits" tvg-name="SPB Hits" tvg-logo="https://admin.teluguradios.com/uploads/radios/radio_30498_spb.webp" group-title="FM, ALL",SPB Hits
 http://cast6.my-control-panel.com:9295/live
+#EXTINF:-1 tvg-id="swara_radio" tvg-name="Swara Radio" tvg-logo="https://admin.teluguradios.com/uploads/radios/radio_49173_swara-radio.webp" group-title="FM, ALL",Swara Radio
+https://s3.radio.co/s162c52c51/listen
+#EXTINF:-1 tvg-id="telangana_fm" tvg-name="Telangana FM" tvg-logo="https://admin.teluguradios.com/uploads/radios/radio_39600_telangana-fm.webp" group-title="FM, ALL",Telangana FM
+https://skystream.skonlinedeals.in:8030/radio.mp3
+#EXTINF:-1 tvg-id="telugu_christian_radio_firstborn" tvg-name="Telugu Christian Radio - Firstborn Ministries" tvg-logo="https://cdn.radoxo.com/images/india/telugu-christian-radio-firstborn-ministries.webp" group-title="FM, ALL",Telugu Christian Radio - Firstborn Ministries
+https://centova71.instainternet.com/proxy/teluguchristainradio?mp=/stream
+#EXTINF:-1 tvg-id="telugu_folk" tvg-name="Telugu Folk" tvg-logo="https://admin.teluguradios.com/uploads/radios/radio_94345_folk.webp" group-title="FM, ALL",Telugu Folk
+http://cast6.my-control-panel.com:8795/live
 #EXTINF:-1 tvg-id="telugu_hits" tvg-name="Telugu Hits" tvg-logo="https://onlineradiofm.in/assets/image/radio/180/Telugu%20Radio.webp" group-title="FM, Zeno FM, ALL",Telugu Hits
 https://stream-173.zeno.fm/ysucrq37uwzuv
+#EXTINF:-1 tvg-id="telugu_indie_radio" tvg-name="Telugu Indie Radio" tvg-logo="https://admin.teluguradios.com/uploads/radios/radio_56460_telugu-indie-radio.webp" group-title="FM, ALL",Telugu Indie Radio
+http://cast6.my-control-panel.com:7826/live
 #EXTINF:-1 tvg-id="telugu_junction" tvg-name="Telugu Junction" tvg-logo="" group-title="FM, Zeno FM, ALL",Telugu Junction
 https://stream.zeno.fm/ige35g4gzhhtv
 #EXTINF:-1 tvg-id="radio_kokila" tvg-name="Telugu Kokila Radio" tvg-logo="https://admin.teluguradios.com/uploads/radios/radio_16688_1781028160.webp" group-title="FM, ALL",Telugu Kokila Radio
 https://radio.sodhini.com:8000/radio.mp3
 #EXTINF:-1 tvg-id="telugu_nri_radio" tvg-name="Telugu NRI Radio" tvg-logo="https://radiosindia.com/images/telugunriradio.jpg" group-title="FM, Zeno FM, ALL",Telugu NRI Radio
 https://cast5.asurahosting.com:2199/proxy/telugunr?mp=/stream
+#EXTINF:-1 tvg-id="telugu_time_machine" tvg-name="Telugu Time Machine" tvg-logo="https://admin.teluguradios.com/uploads/radios/radio_62891_Telugu-Time-Machine-Radio.webp" group-title="FM, ALL",Telugu Time Machine
+http://cast6.my-control-panel.com:8258/live
 #EXTINF:-1 tvg-id="thaman_hits" tvg-name="Thaman Hits" tvg-logo="" group-title="FM, Zeno FM, ALL",Thaman Hits
 https://stream.zeno.fm/tqhegaztqfhvv
 #EXTINF:-1 tvg-id="tori" tvg-name="Tori" tvg-logo="https://www.teluguoneradio.com/hostphotos/TORi-Logo-New.jpg" group-title="FM, ALL",Tori
